@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca - Cadastrar Livros</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: rgb(255, 248, 239);
+      color: #4a6A4A;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: #4a6A4A;
+      border-bottom: 2px solid #e5e7eb;
+      padding: 0 40px;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: rgb(255, 248, 239);
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #d0d8d0;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    nav a.ativo {
+      color: rgb(255, 248, 239);
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: rgb(255, 248, 239);
+    }
+
+    /* Conteúdo Principal */
+    main {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .titulo-secao {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 24px;
+      color: #4a6A4A;
+    }
+
+    /* Formulário de Cadastro */
+    .cartao-formulario {
+      background-color: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .campo label {
+      font-size: 17px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .campo input[type="text"],
+    .campo select {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 17px;
+      color: #1f2937;
+      background-color: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .campo input[type="text"]:focus,
+    .campo select:focus {
+      border-color: #4a6A4A;
+    }
+
+    /* Área de Anexo de Arquivo */
+    .campo input[type="file"] {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      color: #4b5563;
+      background-color: #f9fafb;
+      border: 2px dashed #9ca3af;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .linha-dupla {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .linha-dupla {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-salvar {
+      margin-top: 8px;
+      background-color: #4a6A4A;
+      color: #ffffff;
+      border: none;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-salvar:hover {
+      background-color: #3b533b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="logo">Biblioteca</div>
+    <nav>
+      <a href="telaPrincipal.html">Tela principal</a>
+      <a href="telaCadastrarLivro.html" class="ativo">Cadastrar livros</a>
+      <a href="telaEmpréstimos.html">Empréstimos</a>
+      <a href="telaLogin.html" id="link-sair">Sair</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo -->
+  <main>
+    <h1 class="titulo-secao">Cadastrar Livro</h1>
+
+    <form class="cartao-formulario" id="form-cadastro">
+      <!-- Anexo de Capa -->
+      <div class="campo">
+        <label for="capa">Imagem da Capa</label>
+        <input type="file" id="capa" name="capa" accept="image/*">
+      </div>
+
+      <!-- Título do Livro -->
+      <div class="campo">
+        <label for="titulo">Título do Livro</label>
+        <input type="text" id="titulo" name="titulo" placeholder="Digite o título do livro">
+      </div>
+
+      <!-- Nome do Autor -->
+      <div class="campo">
+        <label for="autor">Nome do Autor</label>
+        <input type="text" id="autor" name="autor" placeholder="Digite o nome do autor">
+      </div>
+
+      <!-- Editora -->
+      <div class="campo">
+        <label for="editora">Editora</label>
+        <input type="text" id="editora" name="editora" placeholder="Digite o nome da editora">
+      </div>
+
+      <!-- Gênero e Classificação Indicativa lado a lado -->
+      <div class="linha-dupla">
+        <div class="campo">
+          <label for="genero">Gênero</label>
+          <select id="genero" name="genero">
+            <option value="" disabled selected>Selecione um gênero</option>
+            <option value="romance">Romance</option>
+            <option value="fantasia">Fantasia</option>
+            <option value="ficcao-cientifica">Ficção Científica</option>
+            <option value="suspense">Suspense</option>
+            <option value="nao-ficcao">Não Ficção</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="classificacao">Classificação Indicativa</label>
+          <select id="classificacao" name="classificacao">
+            <option value="" disabled selected>Selecione a classificação</option>
+            <option value="livre">Livre (L)</option>
+            <option value="10">10 anos</option>
+            <option value="12">12 anos</option>
+            <option value="14">14 anos</option>
+            <option value="16">16 anos</option>
+            <option value="18">18 anos</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-salvar">Cadastrar Livro</button>
+    </form>
+  </main>
+
+  <script src="biblioteca.js"></script>
+  <script>
+    const ROTULOS_GENERO = {
+      romance: "Romance",
+      fantasia: "Fantasia",
+      "ficcao-cientifica": "Ficção Científica",
+      suspense: "Suspense",
+      "nao-ficcao": "Não Ficção"
+    };
+
+    const ROTULOS_CLASSIFICACAO = {
+      livre: "Livre",
+      "10": "10 anos",
+      "12": "12 anos",
+      "14": "14 anos",
+      "16": "16 anos",
+      "18": "18 anos"
+    };
+
+    function lerCapa(arquivo) {
+      return new Promise((resolve) => {
+        const leitor = new FileReader();
+        leitor.onload = () => resolve(leitor.result);
+        leitor.readAsDataURL(arquivo);
+      });
+    }
+
+    document.getElementById("form-cadastro").addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+
+      const titulo = document.getElementById("titulo").value.trim();
+      const autor = document.getElementById("autor").value.trim();
+      const editora = document.getElementById("editora").value.trim();
+      const genero = document.getElementById("genero").value;
+      const classificacao = document.getElementById("classificacao").value;
+      const capa = document.getElementById("capa").files[0];
+
+      if (!titulo || !autor || !editora || !genero || !classificacao || !capa) {
+        alert("Preencha todos os campos para cadastrar o livro.");
+        return;
+      }
+
+      const livros = carregarLivros();
+      livros.push({
+        id: Date.now().toString(),
+        titulo,
+        autor,
+        editora,
+        genero: ROTULOS_GENERO[genero],
+        classificacao: ROTULOS_CLASSIFICACAO[classificacao],
+        capa: await lerCapa(capa),
+        emprestado: false,
+        emprestimo: null
+      });
+      salvarLivros(livros);
+      alert("O livro foi cadastrado com sucesso.");
+      window.location.href = "telaPrincipal.html";
+    });
+  </script>
+</body>
+
+</html>

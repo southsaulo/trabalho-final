@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca - Registrar Empréstimo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: rgb(255, 248, 239);
+      color: #4a6A4A;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: #4a6A4A;
+      border-bottom: 2px solid #e5e7eb;
+      padding: 0 40px;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: rgb(255, 248, 239);
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #d0d8d0;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    nav a.ativo {
+      color: rgb(255, 248, 239);
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: rgb(255, 248, 239);
+    }
+
+    /* Conteúdo Principal */
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .voltar {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: #4a6A4A;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .voltar:hover {
+      text-decoration: underline;
+    }
+
+    .titulo-secao {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 24px;
+      color: #4a6A4A;
+    }
+
+    /* Cartão de Registro */
+    .cartao-registro {
+      background-color: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Resumo do Livro Selecionado */
+    .resumo-livro {
+      background-color: #fdfbf7;
+      border: 1px solid #d0d8d0;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .resumo-livro h3 {
+      font-size: 18px;
+      color: #111827;
+    }
+
+    .resumo-livro p {
+      font-size: 15px;
+      color: #4b5563;
+    }
+
+    /* Campos do Formulário */
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .campo label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 17px;
+      color: #1f2937;
+      background-color: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .campo input:focus {
+      border-color: #4a6A4A;
+    }
+
+    .linha-dupla {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .linha-dupla {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-salvar {
+      margin-top: 8px;
+      background-color: #4a6A4A;
+      color: #ffffff;
+      border: none;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.2s;
+    }
+
+    .btn-salvar:hover {
+      background-color: #3b533b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="logo">Biblioteca</div>
+    <nav>
+      <a href="telaPrincipal.html">Tela principal</a>
+      <a href="telaCadastrarLivro.html">Cadastrar livros</a>
+      <a href="telaEmpréstimos.html">Empréstimos</a>
+      <a href="telaLogin.html" id="link-sair">Sair</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo -->
+  <main>
+    <a href="telaPrincipal.html" class="voltar">&larr; Voltar para a Tela Principal</a>
+    <h1 class="titulo-secao">Registrar Empréstimo</h1>
+
+    <form class="cartao-registro" id="form-emprestimo">
+      <!-- Informações do Livro Selecionado -->
+      <div class="resumo-livro">
+        <span style="font-size: 13px; font-weight: bold; color: #4a6A4A; text-transform: uppercase;">Livro Selecionado</span>
+        <h3 id="livro-titulo">Nenhum livro selecionado</h3>
+        <p id="livro-detalhes">Autor: — &bull; Editora: —</p>
+      </div>
+
+      <!-- Dados da Pessoa -->
+      <div class="campo">
+        <label for="nome">Nome Completo do Mutuário</label>
+        <input type="text" id="nome" name="nome" placeholder="Digite o nome completo">
+      </div>
+
+      <div class="campo">
+        <label for="telefone">Telefone / WhatsApp</label>
+        <input type="text" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+      </div>
+
+      <div class="campo">
+        <label for="cpf">CPF</label>
+        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00">
+      </div>
+
+      <!-- Datas de Retirada e Devolução lado a lado com calendário -->
+      <div class="linha-dupla">
+        <div class="campo">
+          <label for="retirada">Data de Retirada</label>
+          <input type="date" id="retirada" name="retirada">
+        </div>
+
+        <div class="campo">
+          <label for="devolucao">Data de Devolução</label>
+          <input type="date" id="devolucao" name="devolucao">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-salvar">Salvar Empréstimo</button>
+    </form>
+  </main>
+
+  <script src="biblioteca.js"></script>
+  <script>
+    const idLivro = new URLSearchParams(window.location.search).get("id");
+    const livro = idLivro ? buscarLivro(idLivro) : null;
+
+    if (livro && !livro.emprestado) {
+      document.getElementById("livro-titulo").textContent = livro.titulo;
+      document.getElementById("livro-detalhes").textContent =
+        `Autor: ${livro.autor} • Editora: ${livro.editora}`;
+    }
+
+    document.getElementById("form-emprestimo").addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      if (!livro || livro.emprestado) {
+        alert("Selecione um livro disponível na tela principal.");
+        return;
+      }
+
+      const nome = document.getElementById("nome").value.trim();
+      const telefone = document.getElementById("telefone").value.trim();
+      const cpf = document.getElementById("cpf").value.trim();
+      const retirada = document.getElementById("retirada").value;
+      const devolucao = document.getElementById("devolucao").value;
+
+      if (!nome || !telefone || !cpf || !retirada || !devolucao) {
+        alert("Os campos precisam estar preenchidos.");
+        return;
+      }
+
+      const livros = carregarLivros();
+      const registro = livros.find((item) => item.id === livro.id);
+      registro.emprestado = true;
+      registro.emprestimo = { nome, telefone, cpf, retirada, devolucao };
+      salvarLivros(livros);
+      alert("Os dados foram salvos.");
+      window.location.href = "telaEmpréstimos.html";
+    });
+  </script>
+</body>
+
+</html>
