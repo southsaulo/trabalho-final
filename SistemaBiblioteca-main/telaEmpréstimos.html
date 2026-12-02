@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca - Empréstimos</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: rgb(255, 248, 239);
+      color: #4a6A4A;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: #4a6A4A;
+      border-bottom: 2px solid #e5e7eb;
+      padding: 0 40px;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: rgb(255, 248, 239);
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #d0d8d0;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    nav a.ativo {
+      color: rgb(255, 248, 239);
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: rgb(255, 248, 239);
+    }
+
+    /* Conteúdo Principal */
+    main {
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 0 40px;
+    }
+
+    .titulo-secao {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 24px;
+      color: #4a6A4A;
+    }
+
+    /* Barra de Pesquisa */
+    .barra-pesquisa {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+    }
+
+    .barra-pesquisa input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 16px;
+      color: #1f2937;
+      background-color: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .barra-pesquisa input:focus {
+      border-color: #4a6A4A;
+    }
+
+    .barra-pesquisa button {
+      background-color: #4a6A4A;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .barra-pesquisa button:hover {
+      background-color: #3b533b;
+    }
+
+    /* Filtros de Gênero */
+    .filtros {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .filtro-btn {
+      background-color: #ffffff;
+      border: 2px solid #d1d5db;
+      color: #374151;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .filtro-btn.ativo {
+      background-color: #4a6A4A;
+      border-color: #4a6A4A;
+      color: #ffffff;
+    }
+
+    /* Bandeja de Livros (Grid) */
+    .bandeja {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .cartao-livro {
+      background-color: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .capa-placeholder {
+      background-color: #f3f4f6;
+      height: 360px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .capa-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .info-livro {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .topo-cartao {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag-genero {
+      font-size: 13px;
+      font-weight: bold;
+      color: #4a6A4A;
+      text-transform: uppercase;
+    }
+
+    /* Status do Empréstimo */
+    .status {
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .status.ativo {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .status.pendente {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .titulo-livro {
+      font-size: 20px;
+      font-weight: bold;
+      color: #111827;
+    }
+
+    .autor-livro {
+      font-size: 15px;
+      color: #4b5563;
+      margin-bottom: 4px;
+    }
+
+    /* Seção de Dados da Pessoa e Datas */
+    .detalhes-emprestimo {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 12px;
+    }
+
+    .bloco-dados {
+      background-color: #f9fafb;
+      padding: 8px 10px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 4px;
+    }
+
+    .detalhes-emprestimo span strong {
+      color: #1f2937;
+    }
+
+    /* Botão de Livro Entregue */
+    .btn-entregue {
+      background-color: #4a6A4A;
+      color: rgb(255, 248, 239);
+      border: none;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      transition: background-color 0.2s;
+      margin-top: auto;
+    }
+
+    .btn-entregue:hover {
+      background-color: #3b533b;
+    }
+
+    .mensagem-vazia {
+      grid-column: 1 / -1;
+      font-size: 16px;
+      color: #4b5563;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="logo">Biblioteca</div>
+    <nav>
+      <a href="telaPrincipal.html">Tela principal</a>
+      <a href="telaCadastrarLivro.html">Cadastrar livros</a>
+      <a href="telaEmpréstimos.html" class="ativo">Empréstimos</a>
+      <a href="telaLogin.html" id="link-sair">Sair</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo -->
+  <main>
+    <h1 class="titulo-secao">Empréstimos</h1>
+
+    <!-- Barra de Pesquisa -->
+    <div class="barra-pesquisa">
+      <input type="text" id="pesquisa" placeholder="Pesquisar título do livro...">
+      <button type="button" id="btn-buscar">Buscar</button>
+    </div>
+
+    <!-- Filtros de Gênero -->
+    <div class="filtros" id="filtros">
+      <button type="button" class="filtro-btn ativo" data-genero="todos">Todos</button>
+      <button type="button" class="filtro-btn" data-genero="Romance">Romance</button>
+      <button type="button" class="filtro-btn" data-genero="Fantasia">Fantasia</button>
+      <button type="button" class="filtro-btn" data-genero="Ficção Científica">Ficção Científica</button>
+      <button type="button" class="filtro-btn" data-genero="Suspense">Suspense</button>
+      <button type="button" class="filtro-btn" data-genero="Não Ficção">Não Ficção</button>
+    </div>
+
+    <!-- Bandeja de Livros -->
+    <div class="bandeja" id="bandeja"></div>
+  </main>
+
+  <script src="biblioteca.js"></script>
+  <script>
+    const pesquisa = document.getElementById("pesquisa");
+    const bandeja = document.getElementById("bandeja");
+    const filtros = configurarFiltros(document.getElementById("filtros"), mostrarEmprestimos);
+
+    function mostrarEmprestimos() {
+      const termo = pesquisa.value.trim();
+      const generos = filtros.generos();
+      const emprestados = carregarLivros().filter((livro) => livro.emprestado && livro.emprestimo);
+      const visiveis = emprestados.filter((livro) => livroVisivel(livro, termo, generos));
+
+      if (visiveis.length === 0) {
+        bandeja.innerHTML = '<p class="mensagem-vazia">Nenhum empréstimo encontrado.</p>';
+        return;
+      }
+
+      bandeja.innerHTML = visiveis.map((livro) => {
+        const status = statusDoEmprestimo(livro.emprestimo);
+        const classeStatus = status === "atrasado" ? "pendente" : "ativo";
+        const textoStatus = status === "atrasado" ? "Atrasado" : "No prazo";
+        return `
+          <div class="cartao-livro">
+            <div class="capa-placeholder">${htmlCapa(livro.capa)}</div>
+            <div class="info-livro">
+              <div class="topo-cartao">
+                <span class="tag-genero">${escaparTexto(livro.genero)}</span>
+                <span class="status ${classeStatus}">${textoStatus}</span>
+              </div>
+              <h2 class="titulo-livro">${escaparTexto(livro.titulo)}</h2>
+              <p class="autor-livro">${escaparTexto(livro.autor)}</p>
+              <div class="detalhes-emprestimo">
+                <div class="bloco-dados">
+                  <span><strong>Mutuário:</strong> ${escaparTexto(livro.emprestimo.nome)}</span>
+                  <span><strong>Telefone:</strong> ${escaparTexto(livro.emprestimo.telefone)}</span>
+                  <span><strong>CPF:</strong> ${escaparTexto(livro.emprestimo.cpf)}</span>
+                </div>
+                <span>Retirada: <strong>${formatarData(livro.emprestimo.retirada)}</strong></span>
+                <span>Devolução: <strong>${formatarData(livro.emprestimo.devolucao)}</strong></span>
+              </div>
+              <button type="button" class="btn-entregue" data-id="${livro.id}">Livro entregue</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("btn-buscar").addEventListener("click", mostrarEmprestimos);
+    pesquisa.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter") {
+        mostrarEmprestimos();
+      }
+    });
+
+    bandeja.addEventListener("click", (evento) => {
+      const botao = evento.target.closest(".btn-entregue");
+      if (!botao) {
+        return;
+      }
+      if (!confirm("Confirma que este livro foi entregue?")) {
+        return;
+      }
+      const livros = carregarLivros();
+      const livro = livros.find((item) => item.id === botao.dataset.id);
+      if (livro) {
+        livro.emprestado = false;
+        livro.emprestimo = null;
+        salvarLivros(livros);
+      }
+      mostrarEmprestimos();
+    });
+
+    mostrarEmprestimos();
+  </script>
+</body>
+
+</html>
